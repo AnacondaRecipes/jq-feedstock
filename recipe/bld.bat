@@ -1,5 +1,8 @@
 @echo off
 setlocal enabledelayedexpansion
 
-copy "%SRC_DIR%\jq-win64.exe" "%LIBRARY_BIN%\jq.exe"
+set "JQ_EXE=jq-win64.exe"
+if "%target_platform%"=="win-arm64" set "JQ_EXE=jq-windows-arm64.exe"
+
+copy "%SRC_DIR%\%JQ_EXE%" "%LIBRARY_BIN%\jq.exe"
 if errorlevel 1 exit 1
